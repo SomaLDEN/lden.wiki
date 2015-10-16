@@ -1,8 +1,8 @@
 
 ##형식?
 
-kprobe 가능한지 확인
-1. /proc/kallsym 체크
+kprobe 가능한지 확인  
+1. /proc/kallsym 체크  
 2. /sys/kernel/debug/kprobes/blacklist 체크 
 
 ##Event list
@@ -79,4 +79,4 @@ size
 count(   )
 speed(   )
 
-ex) count(task.create), speed(task.create)
+ex) count(task.create) > 100 and (speed(task.create) <= 5 or count(task.exit) >10)
