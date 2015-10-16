@@ -9,7 +9,7 @@ kprobe 가능한지 확인
 ----
 ###task
 ----
-1. task.craete -> count 
+1. task.create -> count 
   - \_do\_fork, 검증 필요, pid이용해 테스트
 2. task.exit -> count
   - do\_exit
