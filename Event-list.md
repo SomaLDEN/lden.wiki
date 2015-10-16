@@ -10,39 +10,39 @@ kprobe 가능한지 확인
 ###task
 ----
 1. task.create -> count 
-  - \_do\_fork, 검증 필요, pid이용해 테스트
+  - `_do_fork`, 검증 필요, pid이용해 테스트
 2. task.exit -> count
-  - do\_exit
+  - `do_exit`
 3. task.switch -> count
-  - prepare\_task\_switch(rq, prev, next) -> 불가능
-  - finish\_task\_switch(prev) -> 가능
+  - `prepare_task_switch`(rq, prev, next) -> 불가능
+  - `finish_task_switch`(prev) -> 가능
 
 speed(rate) = count/sec
 size
 ###memory
 ----
 1. memory.kmalloc -> size  
-  - \_\_kmalloc 
+  - `__kmalloc` 
 2. memory.kmalloc -> count
 3. memory.kfree -> count
-  - kfree 
+  - `kfree` 
 4. memory.alloc_page -> size
-  - NUMA CONFIG - \_\_alloc\_pages\_nodemask   (order를 이용하여 사이즈 계산)
+  - NUMA CONFIG - `__alloc_pages_nodemask`   (order를 이용하여 사이즈 계산)
 5. memory.free_page -> size
-  - free\_hot\_cold_page : order 0일때 호출
-  - \_\_free\_pages_ok : order 체크
+  - `free_hot_cold_page` : order 0일때 호출
+  - `__free_pages_ok` : order 체크
 6. memroy.reclaim -> count
 
 
 ####reclaim
 
 1. background reclaim
-  - kswapd
+  - `kswapd`
   - watermark가 있어서  메로리 할당할때 watermark를 체크해두고 high, low, min이 있고 low가 됬을때 background reclaim을 함,low가 됬을때  kswapd 커널스레드가 메로리를 high만큼 회수한후 sleep
-  - balancd\_pgdat
+  - `balance_pgdat`
 2. direct reclaim
   - min만큼 떨어지면 메모리를 할당하려는 process에게 직접 reclaim을 하게 함
-  - try\_to\_free\_pages
+  - `try_to_free_pages`
 
 
 ###fs
