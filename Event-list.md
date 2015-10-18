@@ -22,17 +22,16 @@ speed(rate) = count/sec
 size
 ###memory
 ----
-1. memory.kmalloc -> size  
+1. memory.alloc -> count, size
   - `__kmalloc` 
-2. memory.kmalloc -> count
-3. memory.kfree -> count
+2. memory.free -> count
   - `kfree` 
-4. memory.alloc_page -> size
+3. memory.alloc_page -> count, size
   - NUMA CONFIG - `__alloc_pages_nodemask`   (order를 이용하여 사이즈 계산)
-5. memory.free_page -> size
+4. memory.free_page -> count, size
   - `free_hot_cold_page` : order 0일때 호출
   - `__free_pages_ok` : order 체크
-6. memroy.reclaim -> count
+5. memroy.reclaim -> count
 
 
 ####reclaim
