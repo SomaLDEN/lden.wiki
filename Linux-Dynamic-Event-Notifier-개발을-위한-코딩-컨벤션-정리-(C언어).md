@@ -2,11 +2,15 @@
 
 ## 1. Map 이름
 
-`분야명_이벤트명_map` 으로 정의한다. 예를 들어 **task.create**에 쓰이는 맵을 만든다면:
+map을 하나만 사용하는 경우, `분야명_이벤트명_map` 으로 정의한다. 예를 들어 **task.create**에 쓰이는 맵을 만든다면:
 
 	BPF_HASH(task_create_map, u32, u64);
 	
 와 같이 선언한다.
+map을 여러개 사용하는 경우, `분야명_이벤트명_map_맵의 특징` 으로 정의한다.
+
+	BPF_HASH(task_create_map_tid, u32, u64);
+	BPF_array("array", u32, u64, task_create_map_total, NUM_TOTAL_MAP_SIZE);
 
 ## 2. 함수 이름
 
