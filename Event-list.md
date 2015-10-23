@@ -18,7 +18,7 @@ kprobe 가능한지 확인
   - `prepare_task_switch`(rq, prev, next) -> 불가능
   - `finish_task_switch`(prev) -> 가능
 4. task.exec -> count
-  - `do_execveat_common.isra.34` -> 대부분의 피씨에서 제너럴하게 쓰이는 함수인 것인지 모르겠다.  
+- `do_execveat_common.isra.34` -> 대부분의 피씨에서 제너럴하게 쓰이는 함수인 것인지 모르겠다.  
 speed(rate) = count/sec
 size
 ###memory
