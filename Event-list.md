@@ -56,7 +56,7 @@ size
     - `__find_get_block` 
     - `ext4_da_write_begin`
     - `ummap_underlyting_metadata`
-  - 그냥 읽기 쓰기 다 재는걸로 위에 신경쓰지말고..
+  - 일단은 다재고 나중에 필요하면 `__vfs_read`만 체크
 2. fs.pagecache\_\_miss
   - do\_generic\_file\_read안에서 불려야함
   - page\_cache\_sync\_readahead (callchain check 필요)
