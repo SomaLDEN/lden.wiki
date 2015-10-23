@@ -48,8 +48,15 @@ size
 ###fs
 -----
 1. fs.pagecache\_\_access
-  - perf read callback을 사용해 callchain[0]이 do\_generic\_file\_read
+  - perf read callback을 사용해 callchain[0]이 do\_generic\_file\_read -> 틀림
+  - `vfs_read` 를 체크하는게 좋을듯
   - pagecache\_get\_page (callchain check 필요)
+    - `__vfs_read`   read
+    - `__do_fork`    read 
+    - `__find_get_block` 
+    - `ext4_da_write_begin`
+    - `ummap_underlyting_metadata`
+  - 그냥 읽기 쓰기 다 재는걸로 위에 신경쓰지말고..
 2. fs.pagecache\_\_miss
   - do\_generic\_file\_read안에서 불려야함
   - page\_cache\_sync\_readahead (callchain check 필요)
